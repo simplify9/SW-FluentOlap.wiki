@@ -1,6 +1,6 @@
-To start using FluentOlap, create a class that inherits from the [Analytical Object]().
+To start using FluentOlap, create a class that inherits from the [Analytical Object](Models.md).
 
-This initializes some sane defaults for the denormalized [Type Map](), which is the end result of
+This initializes some sane defaults for the denormalized [Type Map](Models.md), which is the end result of
 using the *Analytical object*.
 
 
@@ -42,7 +42,7 @@ PopulationResult result = analyzer.PopulateAsync(new HttpServiceOptions {
 })
 ```
 
-The [Population Result]() can then be used as if it is a `Dictionary<string, object>`. Different
+The [Population Result](Models.md) can then be used as if it is a `Dictionary<string, object>`. Different
 modules of *FulentOlap* may be used to load it into a database and the like. But as for the core,
 this is the end result of the population process.
 
