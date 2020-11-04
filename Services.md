@@ -29,7 +29,9 @@ HypotheticalAnalyzer analyzer = new HypotheticalAnalyzer();
 
 
 PopulationResult result = analyzer.PopulateAsync(new HttpServiceOptions {
-    number = 29
+    Parameters = {
+        number = 29
+    }
 });
 // The call will be: GET https://url.xyz/api/29
 ```
