@@ -46,3 +46,19 @@ The [Population Result](Models) can then be used as if it is a `Dictionary<strin
 modules of *FulentOlap* may be used to load it into a database and the like. But as for the core,
 this is the end result of the population process.
 
+## Insertion into a database
+
+You can use the PopulationResult to also insert the data into the database using the Ingester
+plugin, the ingester requires a [database provider](Ingestion).
+
+```csharp
+
+// Creating an instance of the ingester requires a database provider.
+DataIngester ingester = new DataIngester(new MariaDbProvider(MariaDbTableEngine.InnoDB));
+
+
+// This will handle creating the table if it does not exist, updating it if it has changed and 
+// Database insertion
+await ingester.InsertIntoDb(result);
+```
+
