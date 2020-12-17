@@ -91,4 +91,25 @@ class SomeClassAnalyzer : AnalyticalObject<SomeClass> {
             .GetFromService("OutsideClassService", AnalyticalObject<OutsidClass>())
     }
 }
+```
 
+Although less efficient, it is possible to remove properties after they have already been
+initialized.
+
+```csharp
+class SomeClassAnalyzer : AnalyticalObject<SomeClass> {
+    public SomeClassAnalyzer(){
+        //This will cast Number correlate the number 
+        //to type string for use in other modules, like loading into a database
+        Property(s => s.Number).HasInternalType(InternalType.STRING)
+        Remove(s => s.Number);
+    }
+}
+```
+
+This could be used if you need to alter the schema at runtime.
+
+```csharp
+SomeClassAnalyzer analyzer = new SomeClassAnalyzer();
+analyzer.Remove(s => s.Number);
+```

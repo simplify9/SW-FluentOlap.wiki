@@ -54,7 +54,15 @@ plugin, the ingester requires a [database provider](Ingestion).
 ```csharp
 
 // Creating an instance of the ingester requires a database provider.
-DataIngester ingester = new DataIngester(new MariaDbProvider(MariaDbTableEngine.InnoDB));
+DataIngester ingester = new DataIngester(new MariaDbProvider(MariaDbTableEngine.InnoDB, new Dictionary<InternalType, string>()
+    {
+        [InternalType.STRING] = "TEXT",
+        [InternalType.INTEGER] = "BIGINT",
+        [InternalType.FLOAT] = "FLOAT",
+        [InternalType.BOOLEAN] = "BOOLEAN",
+        [InternalType.DATETIME] = "DATETIME"
+    }));
+
 
 
 // This will handle creating the table if it does not exist, updating it if it has changed and 
