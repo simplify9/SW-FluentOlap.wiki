@@ -106,6 +106,28 @@ return an object of a different type than the incoming value type.
   }
 ```
 
+## Transformation Master List
+
+If you have a common transformation, you can add it to a master list, and use it later on.
+
+You can add all the transformation types you can add using `HasTransformation`.
+
+
+```csharp
+  public void TransformationFromMasterList()
+  {
+      FluentOlapConfiguration.TransformationsMasterList.AddTransformation<int, string>("Surround", o => $"|{o}|");
+      
+      var analyzer = new AnalyticalObject<ValueTypeTest>();
+      analyzer.Property(p => p.x).HasTransformation("Surround");
+      var popRs = new PopulationResult(new Dictionary<string, object>()
+      {
+          ["valuetypetest_x"] = 1
+      }, analyzer.TypeMap);
+      Assert.AreEqual(popRs["valuetypetest_x"], "|1|");
+  }
+```
+
 
 
 
