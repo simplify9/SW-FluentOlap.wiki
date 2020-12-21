@@ -116,7 +116,8 @@ You can add all the transformation types you can add using `HasTransformation`.
 ```csharp
   public void TransformationFromMasterList()
   {
-      FluentOlapConfiguration.TransformationsMasterList.AddTransformation<int, string>("Surround", o => $"|{o}|");
+      FluentOlapConfiguration.TransformationsMasterList
+        .AddTransformation<int, string>("Surround", o => $"|{o}|");
       
       var analyzer = new AnalyticalObject<ValueTypeTest>();
       analyzer.Property(p => p.x).HasTransformation("Surround");
@@ -128,6 +129,26 @@ You can add all the transformation types you can add using `HasTransformation`.
   }
 ```
 
+### Internal Type default transformations 
+
+This master list will also accept an `InternalType` instance as a key so that there is a 
+default transformation for a type.
+
+```csharp
+  public void TransformationFromMasterList()
+  {
+      FluentOlapConfiguration.TransformationsMasterList
+        .AddTransformation<int, string>(InternalType.INTEGER, o => $"|{o}|");
+      
+      var analyzer = new AnalyticalObject<ValueTypeTest>();
+      analyzer.Property(p => p.x);
+      var popRs = new PopulationResult(new Dictionary<string, object>()
+      {
+          ["valuetypetest_x"] = 1
+      }, analyzer.TypeMap);
+      Assert.AreEqual(popRs["valuetypetest_x"], "|1|");
+  }
+```
 
 
 
