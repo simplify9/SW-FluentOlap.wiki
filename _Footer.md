@@ -1,1 +1,1 @@
-Some of FluentOlap's modules will be uploaded soon.
+FluentOlap is still growing and will continue to become more stable over time.
